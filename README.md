@@ -3,12 +3,13 @@
 
 Mental Health Signal is a machine learning-based web application that predicts students' mental health scores using lifestyle habits, academic patterns, stress levels, and social media usage.
 
-The project brings together Machine Learning, Python backend development, and frontend technologies to build a complete prediction application.
+The project combines Machine Learning, Python backend development, and frontend technologies to build a complete prediction application.
 
 ## Application Preview
 
 ### User Input Form
 ![User Input Form](images/1.input_data.png)
+
 ### User Input Form
 ![User Input Form](images/2.input_data.png)
 
@@ -16,10 +17,11 @@ The project brings together Machine Learning, Python backend development, and fr
 ![Mental Health Prediction Result](images/3.output.png)
 
 ### FastAPI Documentation
-![FastAPI Documentation](images/4.fast_api_doc_sucess.png) 
-4. demo of project
-proj_demo.mp4
+![FastAPI Documentation](images/4.fast_api_doc_sucess.png)
 
+## Project Demo
+
+[Watch the Mental Health Signal Application Demo](proj_demo.mp4)
 
 ## Problem Statement
 
@@ -52,6 +54,7 @@ Mental Health Signal uses machine learning to explore these relationships and pr
 | Data Visualization | Matplotlib, Seaborn |
 | Model Saving | Joblib |
 | Development Tools | Jupyter Notebook, VS Code |
+| Containerization | Docker |
 
 ## Dataset Overview
 
@@ -174,29 +177,32 @@ The saved pipeline processes the input using the same preprocessing steps applie
 mental-health-prediction-system/
 │
 ├── images/
-│   ├── home-page.png
-│   ├── input-form.png
-│   ├── prediction-result.png
-│   └── api-docs.png
+│   ├── 1.input_data.png
+│   ├── 2.input_data.png
+│   ├── 3.output.png
+│   └── 4.fast_api_doc_sucess.png
 │
-├── frontend/
-│   ├── index.html
+├── static/
 │   ├── style.css
 │   └── script.js
 │
-├── amain.py
-├── Mental_Health_Model.pkl
+├── main.py
+├── index.html
 ├── requirements.txt
+├── Dockerfile
+├── .dockerignore
+├── Mental_Health_Model.pkl
+├── ml.ipynb
+├── Student Social Media And Mental Health Impact.csv
+├── proj_demo.mp4
 └── README.md
 ```
-
-*This is an illustrative structure. Actual filenames and folders may differ.*
 
 ## Installation and Setup
 
 ### Prerequisites
 
-- Python 3.10 or a compatible version
+- Python 3.11
 - pip
 
 ### 1. Clone the Repository
@@ -227,13 +233,13 @@ Activate it on Windows:
 pip install -r requirements.txt
 ```
 
-### 4. Start the FastAPI Backend
+### 4. Start the FastAPI Application
 
 ```bash
-python -m uvicorn amain:app --reload
+python -m uvicorn main:app --reload
 ```
 
-Backend URL:
+Application URL:
 
 `http://127.0.0.1:8000`
 
@@ -241,15 +247,56 @@ Interactive API documentation:
 
 `http://127.0.0.1:8000/docs`
 
-### 5. Open the Frontend
+### 5. Access the Frontend
 
-Open the frontend using VS Code Live Server or your configured local web server.
+Open the application URL in your browser:
 
-Ensure the frontend is configured to communicate with the running FastAPI backend.
+`http://127.0.0.1:8000`
 
-## Project Demo
+The FastAPI backend serves the frontend and its static assets.
 
-[Watch the Mental Health Signal Application Demo](proj_demo.mp4)
+## Docker Implementation
+
+The application has been containerized using Docker.
+
+The Docker image was built and tested locally using Docker Desktop.
+
+### Docker Image
+
+The exported Docker image is named:
+
+`mental-health-ai:latest`
+
+The Docker image is provided separately through Google Classroom as:
+
+`mental-health-ai.tar`
+
+**Note:** The Docker image TAR file is not included in this GitHub repository because of its large file size.
+
+### How to Run the Docker Image
+
+1. Download `mental-health-ai.tar` from Google Classroom.
+2. Install and open Docker Desktop.
+3. Open a terminal in the folder containing the downloaded TAR file.
+4. Load the Docker image:
+
+```bash
+docker load -i mental-health-ai.tar
+```
+
+5. Run the container:
+
+```bash
+docker run -d -p 8001:8000 --name mental-health-container mental-health-ai:latest
+```
+
+6. Open the application in your browser:
+
+`http://localhost:8001`
+
+The application will now run locally inside a Docker container.
+
+**Requirements:** Docker Desktop must be installed and running on the computer.
 
 ## Key Learning Outcomes
 
@@ -265,6 +312,7 @@ Through this project, I gained practical experience in:
 - Developing backend APIs using FastAPI.
 - Connecting a JavaScript frontend with a Python backend.
 - Integrating a trained machine learning model into a web application.
+- Containerizing a machine learning application using Docker.
 
 ## Future Improvements
 
